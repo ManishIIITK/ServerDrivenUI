@@ -1,0 +1,77 @@
+{
+  "form_title": "Server Driven Application Form",
+  "pages": [
+    {
+      "id": "page_1",
+      "title": "Basic Details",
+      "fields": [
+        {
+          "id": "scheme_category",
+          "type": "dropdown",
+          "label": "Select Scheme Category",
+          "required": true,
+          "staticOptions": [
+            {"value": "LOAN", "label": "Loan Scheme"},
+            {"value": "GRANT", "label": "Grant Scheme"}
+          ],
+          "onChangeAction": {
+            "url": "https://jsonplaceholder.typicode.com/users",
+            "method": "GET",
+            "responseMapping": {"valueKey": "id", "labelKey": "name"},
+            "targetField": "dynamic_user_assignee"
+          }
+        },
+        {
+          "id": "dynamic_user_assignee",
+          "type": "dropdown",
+          "label": "Assignee (Dynamically Fetched via API)",
+          "showIf": "scheme_category == 'LOAN'",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "page_2",
+      "title": "Financial Details",
+      "fields": [
+        {
+          "id": "max_loan_limit",
+          "type": "number",
+          "label": "Defined Max Loan Limit",
+          "showIf": "scheme_category == 'LOAN'",
+          "required": true
+        },
+        {
+          "id": "loan_amount",
+          "type": "number",
+          "label": "Requested Loan Amount",
+          "required": true,
+          "showIf": "scheme_category == 'LOAN'",
+          "validations": {
+            "min": "1000",
+            "max": "${max_loan_limit}"
+          }
+        },
+        {
+          "id": "grant_justification",
+          "type": "text",
+          "label": "Justification for Grant",
+          "required": true,
+          "showIf": "scheme_category == 'GRANT'"
+        }
+      ]
+    },
+    {
+      "id": "page_3",
+      "title": "Supporting Documents",
+      "fields": [
+        {
+          "id": "additional_notes",
+          "type": "text",
+          "label": "Any other information?",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
